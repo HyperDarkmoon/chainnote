@@ -28,10 +28,10 @@ It is a **relay**, not live chat: one turn at a time, like passing a talking sti
 - **Reply composer** with your name remembered locally, `Ctrl/⌘ + Enter` to submit, a 1 000-character counter and a **live size meter** showing the projected link size before you add your turn.
 - **Share panel** with the new link, copy button, QR code (when it fits), WhatsApp, email, native share, copy-as-text and `.txt` download.
 - **Immutable snapshots:** replying from a link never changes that link; earlier snapshots stay exactly as they were, so branches are explicit.
-- **Honest guardrails:** warning past 2.6 KB (chat apps may cut links), hard stop at 8 KB, QR only up to 2.2 KB, 80 turns maximum.
+- **Honest guardrails:** warning past 2.6 KB (chat apps may cut links), hard stop at 8 KB, QR only up to 800 characters, 80 turns maximum.
 - **Broken-link page** for truncated or altered links, with a path back to the demo or a new thread.
 - **Installable PWA** with offline support (including client-side decoding and replying while offline).
-- **No accounts, no cookies, no analytics, no remote fonts.** The only stored value is your last display name in `localStorage`.
+- **No accounts, no cookies, no analytics, no remote fonts.** The only persisted value is your last display name in `localStorage` (plus a transient `sessionStorage` flag so a freshly created link shows its share panel once).
 
 | Landing | Thread with share panel |
 | --- | --- |
@@ -120,7 +120,7 @@ Typical sizes: a 1-turn opener URL is ~400–600 characters; the 4-turn demo is 
 
 ### Sanitising untrusted input
 
-Links are user-controlled input. `src/lib/thread.ts` enforces: max 32-character names (control characters stripped, whitespace collapsed), max 1 000-character messages (paragraphs preserved, 3 consecutive newlines max), max 80 turns, timestamps clamped between 2000-01-01 and one year in the future. `decodeThread()` rejects payloads over 80 000 encoded / 150 000 raw characters and ignores malformed entries. React escapes all text; linkified URLs only become anchors for `http(s)://` strings.
+Links are user-controlled input. `src/lib/thread.ts` enforces: max 32-character names (control characters stripped, whitespace collapsed), max 1 000-character messages (paragraphs preserved, 3 consecutive newlines max), max 80 turns, timestamps clamped between 2000-01-01 and the current time (future timestamps fall back to now). `decodeThread()` rejects payloads over 12 000 encoded / 200 000 raw characters and ignores malformed entries. React escapes all text; linkified URLs only become anchors for `http(s)://` strings.
 
 ## Architecture
 

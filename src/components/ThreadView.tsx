@@ -4,7 +4,7 @@ import { MAX_URL_LENGTH, WARN_URL_LENGTH, encodeThread } from '../lib/codec'
 import { formatBytes, formatDateTime, pluralize, relativeTime } from '../lib/format'
 import { appendMessage, cleanName, cleanText, participants, ThreadError } from '../lib/thread'
 import { copyText } from '../lib/clipboard'
-import { consumeFresh, loadName, markFresh, saveName } from '../lib/storage'
+import { clearFresh, loadName, markFresh, peekFresh, saveName } from '../lib/storage'
 import { Avatar } from './Avatar'
 import { Logo } from './Logo'
 import { SharePanel } from './SharePanel'
@@ -52,7 +52,7 @@ function errorMessage(err: unknown): string {
 }
 
 export function ThreadView({ thread, payload }: { thread: Thread; payload: string }) {
-  const [fresh] = useState(() => consumeFresh())
+  const [fresh] = useState(() => peekFresh())
   const showShare = fresh
   const [name, setName] = useState(() => loadName())
   const [text, setText] = useState('')
@@ -88,6 +88,8 @@ export function ThreadView({ thread, payload }: { thread: Thread; payload: strin
 
   useEffect(() => {
     if (!fresh) return
+    // The render committed: now it is safe to clear the transient flag.
+    clearFresh()
     const id = window.setTimeout(() => {
       shareRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 90)
@@ -254,7 +256,7 @@ export function ThreadView({ thread, payload }: { thread: Thread; payload: strin
             )}
 
             <div className="composer-form__row">
-              <div className="sizemeter" aria-live="polite">
+              <div className="sizemeter">
                 <div className="sizemeter__labels">
                   <span>Link after your turn</span>
                   <strong className={`sizemeter__value sizemeter__value--${meterTone}`}>

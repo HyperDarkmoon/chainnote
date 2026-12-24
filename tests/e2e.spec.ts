@@ -240,6 +240,15 @@ test('mobile: landing, thread, composer and share panel fit without horizontal o
     viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
   })
   const page = await mobile.newPage()
+
+  // A crafted 32-char unbroken author name must wrap inside the chip, not overflow the page
+  const longAuthor = 'A'.repeat(32)
+  const longThread = createThread(longAuthor, 'A very long unbroken display name should wrap on a narrow screen.', Date.now())
+  await page.goto(buildThreadUrl(longThread, BASE, '/'))
+  await expect(page.locator('.thread-intro__name')).toHaveText(longAuthor)
+  const longNameOverflow = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))
+  expect(longNameOverflow.sw).toBeLessThanOrEqual(longNameOverflow.iw + 1)
+
   await page.goto('/')
   await expect(page.locator('.hero__title')).toContainText('Pass the link.')
   const landingOverflow = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))

@@ -22,10 +22,12 @@ export const MAX_URL_LENGTH = 8000
 export const WARN_URL_LENGTH = 2600
 
 /** Above this size the link no longer fits a comfortably scannable QR code. */
-export const QR_URL_LIMIT = 2200
+export const QR_URL_LIMIT = 800
 
-const MAX_ENCODED = 80_000
-const MAX_RAW = 150_000
+// A valid snapshot is capped at MAX_URL_LENGTH (8 KB), so anything far above that
+// is garbage/abuse. Keeping these bounds low also limits LZ decompression work.
+const MAX_ENCODED = 12_000
+const MAX_RAW = 200_000
 
 /** Encode a thread into a URL-safe compressed string. */
 export function encodeThread(thread: Thread): string {

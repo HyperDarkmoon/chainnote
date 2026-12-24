@@ -438,9 +438,10 @@ export function Landing({ onDemo }: { onDemo: () => void }) {
               <details className="faq-item">
                 <summary><span>Is my thread private?</span><span className="faq-item__plus" aria-hidden="true">+</span></summary>
                 <p>
-                  Your thread is not saved by Chainnote — the only thing stored is the display name you last typed, in
-                  your browser. But the link is encoded, not encrypted: anyone who sees it can read the thread and add a
-                  turn, and the chat app or email you send it through will see the link too. Don't put secrets in it.
+                  Your thread is not saved by Chainnote — the only thing kept across visits is the display name you last
+                  typed, in your browser. But the link is encoded, not encrypted: anyone who sees it can read the thread
+                  and add a turn, and the chat app or email you send it through will see the link too. Don't put secrets
+                  in it.
                 </p>
               </details>
               <details className="faq-item">

@@ -41,7 +41,7 @@ Chainnote has no analytics script. Vercel’s request logs (path + query string;
 >
 > How it works: you write the first turn; Chainnote encodes it with LZ-string into a link. Whoever opens the link sees the thread, adds a turn, and gets a new, longer link containing the whole thread plus their reply. They send that new link back. Old links stay frozen as snapshots of the thread at that moment. It’s a relay/talking-stick rather than live chat.
 >
-> Because the data is in the fragment, the server never sees it — it only serves the static React app. The trade-off is length: 8 KB hard cap (roughly 15–50 short turns), a warning past 2.6 KB, QR only up to ~2.2 KB, plus 80 turns max. The UI shows a live size meter before you add your turn and blocks it if it won’t fit. Links are compressed, not encrypted; anyone with the link can read and add a turn.
+> Because the data is in the fragment, the server never sees it — it only serves the static React app. The trade-off is length: 8 KB hard cap (roughly 15–50 short turns), a warning past 2.6 KB, QR only up to ~0.8 KB, plus 80 turns max. The UI shows a live size meter before you add your turn and blocks it if it won’t fit. Links are compressed, not encrypted; anyone with the link can read and add a turn.
 >
 > Everything is client-side: React 19 + Vite + TypeScript, lz-string, qrcode, and a PWA service worker so it works offline. Tests: Vitest for codec/sanitising/limits, Playwright for the full flow including fresh browser contexts, oversized threads, mobile fit and offline loading.
 >
@@ -70,7 +70,7 @@ Chainnote has no analytics script. Vercel’s request logs (path + query string;
 >
 > It’s a talking stick, not live chat: one turn at a time. That’s the trade-off that makes zero infrastructure possible.
 >
-> Honest limits: links max out at 8 KB (roughly 15–50 turns); the composer has a live size meter and blocks turns that won’t fit. QR stops working past ~2.2 KB (copy still works). It’s compressed, not encrypted, so don’t put secrets in it. No notifications — the link is the notification.
+> Honest limits: links max out at 8 KB (roughly 15–50 turns); the composer has a live size meter and blocks turns that won’t fit. QR stops working past ~0.8 KB (copy still works). It’s compressed, not encrypted, so don’t put secrets in it. No notifications — the link is the notification.
 >
 > Built with React + Vite + lz-string, tested with Vitest + Playwright, installable as an offline PWA. Free and MIT licensed.
 >
@@ -91,7 +91,7 @@ The whole thread sits after the `#` in the URL (compressed). Browsers never send
 
 **3/4**
 The fun part: watching the URL grow.
-A 4-turn thread ≈ 650 characters. The composer shows a live size meter and blocks your turn before the link passes 8 KB (~15–50 turns). QR works up to ~2.2 KB, then copy still works. Warning past 2.6 KB for chat apps that cut links.
+A 4-turn thread ≈ 650 characters. The composer shows a live size meter and blocks your turn before the link passes 8 KB (~15–50 turns). QR works up to ~0.8 KB, then copy still works. Warning past 2.6 KB for chat apps that cut links.
 
 **4/4**
 Honest limits: it’s a relay (one turn at a time; two replies = two branches), compressed not encrypted (don’t send secrets), no notifications. Offline PWA, MIT licensed, no analytics.
@@ -132,7 +132,7 @@ https://chainnote.vercel.app/?utm_source=x&utm_medium=social
 >
 > Why the fragment? Browsers never send anything after the `#` to the server, so the host only serves a static app. It’s an offline-capable PWA too.
 >
-> What makes it interesting (and limited): links grow with each turn. There’s a live size meter, a warning past 2.6 KB, QR up to ~2.2 KB, and a hard stop at 8 KB (roughly 15–50 short turns). It’s a talking-stick relay, not live chat, and it’s compressed rather than encrypted — anyone with the link can read and add to it.
+> What makes it interesting (and limited): links grow with each turn. There’s a live size meter, a warning past 2.6 KB, QR up to ~0.8 KB, and a hard stop at 8 KB (roughly 15–50 short turns). It’s a talking-stick relay, not live chat, and it’s compressed rather than encrypted — anyone with the link can read and add to it.
 >
 > Live demo (one click): https://chainnote.vercel.app/?utm_source=reddit&utm_medium=social
 > Source (MIT): https://github.com/HyperDarkmoon/chainnote

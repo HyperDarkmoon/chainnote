@@ -79,7 +79,7 @@ describe('compact wire format', () => {
         ['Jonas', 'In! 🎉\nLine two', T0 + 5000],
       ],
     })
-    const restored = fromCompact(JSON.parse(JSON.stringify(compact)), T0)
+    const restored = fromCompact(JSON.parse(JSON.stringify(compact)), T0 + 5000)
     expect(restored).not.toBeNull()
     expect(restored!.messages.map((m) => [m.author, m.text, m.ts])).toEqual(compact.m)
   })
@@ -110,7 +110,7 @@ describe('compact wire format', () => {
     expect(thread.messages[1].author).toHaveLength(MAX_NAME)
     expect(thread.messages[1].text).toHaveLength(MAX_TEXT)
     expect(thread.messages[2].ts).toBe(T0)
-    expect(thread.messages[3].ts).toBe(T0 + 366 * 24 * 60 * 60 * 1000)
+    expect(thread.messages[3].ts).toBe(T0)
   })
 
   it('caps incoming messages at 80', () => {
@@ -121,12 +121,13 @@ describe('compact wire format', () => {
 })
 
 describe('sanitizeTs', () => {
-  it('rejects old, invalid and far-future stamps', () => {
+  it('rejects old, invalid and future stamps', () => {
     expect(sanitizeTs(0, T0)).toBe(T0)
     expect(sanitizeTs('abc', T0)).toBe(T0)
     expect(sanitizeTs(Number.POSITIVE_INFINITY, T0)).toBe(T0)
-    expect(sanitizeTs(T0 + 1, T0)).toBe(T0 + 1)
-    expect(sanitizeTs(T0 + 999 * 24 * 3600 * 1000, T0)).toBe(T0 + 366 * 24 * 3600 * 1000)
+    expect(sanitizeTs(T0 - 1, T0)).toBe(T0 - 1)
+    expect(sanitizeTs(T0 + 1, T0)).toBe(T0)
+    expect(sanitizeTs(T0 + 999 * 24 * 3600 * 1000, T0)).toBe(T0)
   })
 })
 

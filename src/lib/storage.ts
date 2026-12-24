@@ -39,8 +39,12 @@ export function markFresh(): void {
   safeSet('session', FRESH_KEY, '1')
 }
 
-export function consumeFresh(): boolean {
-  const value = safeGet('session', FRESH_KEY) === '1'
-  if (value) safeRemove('session', FRESH_KEY)
-  return value
+/** Read the flag without clearing it (safe to call during render / StrictMode double-invokes). */
+export function peekFresh(): boolean {
+  return safeGet('session', FRESH_KEY) === '1'
+}
+
+/** Clear the flag once the fresh thread view has committed. */
+export function clearFresh(): void {
+  safeRemove('session', FRESH_KEY)
 }

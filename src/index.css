@@ -291,7 +291,11 @@ summary:focus-visible {
 .link-btn {
   border: none;
   background: none;
-  padding: 0;
+  padding: 8px 4px;
+  margin: -8px -4px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
   font-weight: 750;
   color: var(--ink);
   text-decoration: underline;
@@ -1567,10 +1571,13 @@ summary:focus-visible {
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 
 .thread-intro__name {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   background: var(--lime);
   border: 2px solid var(--ink);
   border-radius: 12px;
@@ -1992,7 +1999,7 @@ summary:focus-visible {
 .share-panel__grid {
   margin-top: 18px;
   display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
+  grid-template-columns: 228px minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
@@ -2011,14 +2018,15 @@ summary:focus-visible {
 }
 
 .share-qr img {
-  width: 150px;
-  height: 150px;
+  width: 200px;
+  height: 200px;
   display: block;
+  image-rendering: pixelated;
 }
 
 .share-qr__empty {
-  width: 150px;
-  height: 150px;
+  width: 200px;
+  height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;

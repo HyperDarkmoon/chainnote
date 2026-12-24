@@ -41,6 +41,7 @@ describe('thread codec', () => {
     expect(decodeThread('', T0)).toBeNull()
     expect(decodeThread('not-a-valid-payload', T0)).toBeNull()
     expect(decodeThread('a'.repeat(100_000), T0)).toBeNull()
+    expect(decodeThread('a'.repeat(12_001), T0)).toBeNull()
     expect(decodeThread(encodedRaw({ v: 2, m: [['A', 'B', T0]] }), T0)).toBeNull()
     expect(decodeThread(encodedRaw({ v: 1, m: [] }), T0)).toBeNull()
     expect(decodeThread(encodedRaw({ v: 1, m: [['A', '', T0]] }), T0)).toBeNull()

@@ -39,8 +39,8 @@ export function SharePanel({
     let alive = true
     if (!canQr) return
     QRCode.toDataURL(url, {
-      margin: 1,
-      width: 200,
+      margin: 2,
+      width: 480,
       errorCorrectionLevel: 'L',
       color: { dark: '#191715', light: '#fffdf8' },
     })
@@ -129,7 +129,7 @@ export function SharePanel({
       <div className="share-panel__grid">
         <div className="share-qr">
           {canQr && qr && !qrFailed ? (
-            <img src={qr} alt="QR code for this chainnote link" width={160} height={160} data-testid="share-qr" />
+            <img src={qr} alt="QR code for this chainnote link" width={200} height={200} data-testid="share-qr" />
           ) : (
             <div className="share-qr__empty" aria-hidden="true">
               <Qr size={30} />

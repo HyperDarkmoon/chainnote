@@ -28,9 +28,8 @@ export function cleanText(raw: unknown): string {
 
 export function sanitizeTs(raw: unknown, fallback: number): number {
   const n = typeof raw === 'number' ? raw : Number(raw)
-  if (!Number.isFinite(n) || n < MIN_TS) return fallback
-  const max = fallback + 366 * 24 * 60 * 60 * 1000
-  return Math.floor(Math.min(n, max))
+  if (!Number.isFinite(n) || n < MIN_TS || n > fallback) return fallback
+  return Math.floor(n)
 }
 
 function messageId(index: number, ts: number): string {
