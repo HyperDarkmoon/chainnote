@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3ecdf" />
+    <title>Chainnote — a conversation that travels as a link</title>
+    <meta
+      name="description"
+      content="Chainnote is a talking stick for small groups: one person writes, passes a link, the next replies. The whole thread is compressed into the URL. No server, no account, no database."
+    />
+    <meta name="keywords" content="conversation in a URL, serverless chat, group notes, pass the link, no signup, local-first, talking stick, chain story, decision log" />
+    <meta name="author" content="Chainnote" />
+    <link rel="canonical" href="https://chainnote.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chainnote" />
+    <meta property="og:title" content="Chainnote — a conversation that travels as a link" />
+    <meta property="og:description" content="Pass the link. Keep the thread. A group thread compressed into the URL — no server, no account, no database." />
+    <meta property="og:url" content="https://chainnote.vercel.app/" />
+    <meta property="og:image" content="https://chainnote.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chainnote — a conversation that travels as a link" />
+    <meta name="twitter:description" content="One turn at a time. One link at a time. No server, no account — the thread lives after the # in the URL." />
+    <meta name="twitter:image" content="https://chainnote.vercel.app/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Chainnote",
+        "url": "https://chainnote.vercel.app/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "description": "A group thread that lives in the URL. One person writes, passes a link, the next replies — the whole conversation is compressed into the link. No server, no account, no database.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Serverless thread: messages compressed into the URL fragment",
+          "No account, no install for recipients",
+          "Immutable snapshot links",
+          "QR code, WhatsApp, email and native sharing",
+          "Plain-text transcript export",
+          "Offline-capable PWA"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      Chainnote needs JavaScript to decode threads from the link. Enable it and reload the page.
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

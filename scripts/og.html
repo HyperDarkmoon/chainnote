@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Bricolage'; src: url('../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-style: normal; }
+  @font-face { font-family: 'DM Sans'; src: url('../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f3ecdf;
+    color: #191715;
+    position: relative;
+  }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(25,23,21,.16) 1.3px, transparent 1.3px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.75), transparent 88%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.75), transparent 88%);
+  }
+  .blob { position: absolute; border-radius: 50%; }
+  .blob--lime { width: 640px; height: 640px; right: -220px; top: -300px; background: radial-gradient(circle, rgba(201,242,104,.6), rgba(201,242,104,0) 68%); }
+  .blob--orange { width: 560px; height: 560px; left: -240px; bottom: -320px; background: radial-gradient(circle, rgba(255,90,54,.24), rgba(255,90,54,0) 68%); }
+
+  .copy { position: absolute; left: 64px; top: 52px; width: 640px; z-index: 5; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 38px; }
+  .brand svg { width: 46px; height: 46px; }
+  .brand-word { font-family: 'Bricolage', sans-serif; font-weight: 800; font-size: 36px; letter-spacing: -0.045em; line-height: 1; }
+  .brand-word i { font-style: normal; color: #ff5a36; }
+  h1 { font-family: 'Bricolage', sans-serif; font-weight: 800; font-size: 70px; line-height: 0.95; letter-spacing: -0.045em; }
+  h1 .line { display: block; }
+  h1 mark { display: inline-block; background: #c9f268; color: #191715; padding: 0 12px 5px; border: 2.5px solid #191715; border-radius: 16px; box-shadow: 6px 6px 0 #191715; transform: rotate(-1.4deg); margin-top: 6px; }
+  .sub { margin-top: 22px; font-size: 21.5px; line-height: 1.48; color: #4c453d; font-weight: 520; max-width: 560px; }
+  .chips { display: flex; gap: 9px; margin-top: 22px; flex-wrap: wrap; }
+  .chip { background: #fffdf8; border: 2px solid #191715; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 750; box-shadow: 2px 2px 0 #191715; }
+  .chip--lime { background: #c9f268; }
+  .url-row { position: absolute; left: 64px; bottom: 44px; z-index: 5; display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 17px; color: #191715; }
+  .url-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5a36; border: 2px solid #191715; }
+
+  .stage { position: absolute; right: 0; top: 0; width: 560px; height: 630px; z-index: 4; }
+  .card { position: absolute; background: #fffdf8; border: 2.5px solid #191715; border-radius: 20px; padding: 16px 18px; box-shadow: 5px 5px 0 #191715; }
+  .card--one { top: 58px; left: 14px; width: 300px; background: #eefbcb; transform: rotate(-2.5deg); }
+  .card--two { top: 362px; left: 224px; width: 300px; background: #ffe6a3; transform: rotate(2.2deg); }
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .av { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #191715; display: inline-flex; align-items: center; justify-content: center; font-family: 'Bricolage', sans-serif; font-weight: 800; font-size: 11px; flex: none; }
+  .av--pink { background: #ffc9e0; }
+  .av--lilac { background: #ddd5ff; }
+  .card-head strong { font-size: 15px; font-weight: 800; }
+  .card-head .turn { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #7a7165; }
+  .card p { font-size: 16px; line-height: 1.46; font-weight: 500; }
+
+  .arc { position: absolute; top: 212px; left: 56px; width: 250px; display: flex; align-items: center; gap: 6px; transform: rotate(18deg); z-index: 3; }
+  .arc i { flex: 1; border-top: 3px dashed #191715; }
+  .arc span { background: #191715; color: #fff9ee; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 750; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+
+  .receipt { position: absolute; top: 208px; left: 288px; width: 252px; background: #191715; color: #fff9ee; border-radius: 20px; padding: 15px 15px 13px; transform: rotate(3.6deg); box-shadow: 7px 7px 0 #ff5a36; z-index: 5; border: 2px solid #191715; }
+  .receipt-top { display: flex; align-items: center; gap: 9px; }
+  .receipt-top svg { width: 28px; height: 28px; flex: none; }
+  .receipt-top strong { display: block; font-size: 12.5px; font-weight: 750; line-height: 1.25; }
+  .receipt-top small { display: block; font-size: 10.5px; color: rgba(255,249,238,.62); }
+  .receipt-url { margin-top: 10px; background: #0e0d0c; border-radius: 9px; padding: 7px 9px; font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: #c9f268; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .receipt-url span { color: rgba(255,249,238,.55); }
+  .receipt-bar { height: 6px; border-radius: 999px; background: rgba(255,249,238,.16); margin-top: 10px; overflow: hidden; }
+  .receipt-bar i { display: block; width: 28%; height: 100%; background: #c9f268; border-radius: 999px; }
+  .receipt-tags { display: flex; gap: 12px; margin-top: 10px; font-size: 10.5px; font-weight: 650; color: rgba(255,249,238,.8); }
+  .stamp { position: absolute; bottom: 40px; left: 44px; z-index: 6; background: #ff5a36; border: 2.5px solid #191715; border-radius: 999px; padding: 8px 16px; font-size: 13.5px; font-weight: 800; transform: rotate(-6deg); box-shadow: 3px 3px 0 #191715; display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="blob blob--lime"></div>
+  <div class="blob blob--orange"></div>
+
+  <div class="copy">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#191715"/><rect x="6.5" y="15" width="15" height="10" rx="5" stroke="#C9F268" stroke-width="3.4" transform="rotate(-32 14 20)"/><rect x="18.5" y="15" width="15" height="10" rx="5" stroke="#FF5A36" stroke-width="3.4" transform="rotate(-32 26 20)"/></svg>
+      <span class="brand-word">chainnote<i>.</i></span>
+    </div>
+    <h1>
+      <span class="line">Pass the link.</span>
+      <span class="line">Keep the</span>
+      <mark>thread.</mark>
+    </h1>
+    <p class="sub">A group thread compressed into the URL. One turn at a time — no server, no account, no database.</p>
+    <div class="chips">
+      <span class="chip chip--lime">No server</span>
+      <span class="chip">No account</span>
+      <span class="chip">Works offline</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="card card--one">
+      <div class="card-head"><span class="av av--pink">M</span><strong>Maya</strong><span class="turn">Turn 1</span></div>
+      <p>Weekend in Lisbon, 12–15 March? Add your must-do and whether Friday night works…</p>
+    </div>
+    <div class="arc"><i></i><span>pass the link</span><i></i></div>
+    <div class="card card--two">
+      <div class="card-head"><span class="av av--lilac">J</span><strong>Jonas</strong><span class="turn">Turn 2</span></div>
+      <p>In! Friday night works. I will book the apartment once we are four.</p>
+    </div>
+    <div class="receipt">
+      <div class="receipt-top">
+        <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#c9f268"/><rect x="6.5" y="15" width="15" height="10" rx="5" stroke="#191715" stroke-width="3.4" transform="rotate(-32 14 20)"/><rect x="18.5" y="15" width="15" height="10" rx="5" stroke="#ff5a36" stroke-width="3.4" transform="rotate(-32 26 20)"/></svg>
+        <div><strong>This link is the whole thread</strong><small>1.4 KB · room for ~20 more turns</small></div>
+      </div>
+      <div class="receipt-url"><span>chainnote/#/t/</span>N4IgLgngDgpiBcIA…</div>
+      <div class="receipt-bar"><i></i></div>
+      <div class="receipt-tags"><span>Copy</span><span>QR</span><span>Send</span></div>
+    </div>
+    <div class="stamp">✦ zero sign-ups</div>
+  </div>
+
+  <div class="url-row"><span class="url-dot"></span>chainnote.vercel.app</div>
+</body>
+</html>
